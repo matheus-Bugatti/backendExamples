@@ -9,7 +9,7 @@ const uploadSingle = require('../middleware/uploadSingle');
 const uploadPrivate = require('../middleware/uploadPrivate');
 
 /* GET /api/catalog - Lista todas as ofertas com paginação de 10 em 10. */
-router.get('/', async function(req, res) {
+router.get('/', async function (req, res) {
   const ITEMS_PER_PAGE = 10;
   const page = Number(req.query.page) || 1;
   try {
@@ -50,11 +50,11 @@ router.get('/', async function(req, res) {
 });
 
 /* POST /api/catalog - Cria uma oferta */
-router.post('/', authenticateToken, uploadSingle, async (req, res) => { // arrow function
-  if (!req.accessToken.is_admin) {
-    return res.status(403).end();
-  }
-  const data = req.body; 
+router.post('/', async (req, res) => { // arrow function
+  // if (!req.accessToken.is_admin) {
+  //   return res.status(403).end();
+  // }
+  const data = req.body;
   console.log(data);
 
   const upload = req.upload || null;
@@ -107,11 +107,11 @@ router.get('/:id', async (req, res) => {
 
 
 /* PATCH /api/catalog/{id} - Atualiza uma oferta pelo id */
-router.patch('/:id', authenticateToken, async (req, res) => {
+router.patch('/:id', async (req, res) => {
   try {
-    if (!req.accessToken.is_admin) {
-      return res.status(403).end();
-    }
+    // if (!req.accessToken.is_admin) {
+    //   return res.status(403).end();
+    // }
     const id = Number(req.params.id);
     const data = req.body;
     const catalogItem = await prisma.offering.update({
@@ -128,11 +128,11 @@ router.patch('/:id', authenticateToken, async (req, res) => {
 });
 
 /* DELETE /api/catalog/{id} - Exclui uma oferta por ID */
-router.delete('/:id', authenticateToken, async (req, res) => {
+router.delete('/:id', async (req, res) => {
   try {
-    if (!req.accessToken.is_admin) {
-      return res.status(403).end();
-    }
+    // if (!req.accessToken.is_admin) {
+    //   return res.status(403).end();
+    // }
     const id = Number(req.params.id);
     const catalogItem = await prisma.offering.update({ // exclusão lógica
       where: {
@@ -143,7 +143,7 @@ router.delete('/:id', authenticateToken, async (req, res) => {
       },
     });
     res.status(204).end();  // 204 No content
-    
+
   }
   catch (exception) {
     exceptionHandler(exception, res);
@@ -151,7 +151,7 @@ router.delete('/:id', authenticateToken, async (req, res) => {
 });
 
 /* GET /api/catalog/disabled - Lista todas as ofertas desativadas com paginação de 10 em 10. */
-router.get('/offers/:enabled', async function(req, res) {
+router.get('/offers/:enabled', async function (req, res) {
   const ITEMS_PER_PAGE = 10;
   const page = Number(req.query.page) || 1;
   const enabled = Boolean(Number(req.params.enabled));
